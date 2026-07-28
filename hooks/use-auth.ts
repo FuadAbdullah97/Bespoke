@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 
 import { createClient, type TypedSupabaseClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { rememberAuthNextPath } from "@/lib/auth/auth-next";
 import type {
   AuthErrorCode,
   AuthResult,
@@ -153,10 +154,9 @@ export function useAuth(): UseAuthResult {
   const signUp = useCallback(
     async (values: SignUpFormValues, redirectPath = "/dashboard"): Promise<AuthResult> => {
       if (!configured || !clientRef.current) return NOT_CONFIGURED_RESULT;
+      rememberAuthNextPath(redirectPath);
       const emailRedirectTo =
-        typeof window !== "undefined"
-          ? `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectPath)}`
-          : undefined;
+        typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : undefined;
       const { data, error } = await clientRef.current.auth.signUp({
         email: values.email,
         password: values.password,
@@ -184,10 +184,9 @@ export function useAuth(): UseAuthResult {
       if (!configured || !clientRef.current) {
         return { success: false, message: NOT_CONFIGURED_RESULT.errorMessage ?? "Unavailable." };
       }
+      rememberAuthNextPath("/reset-password");
       const redirectTo =
-        typeof window !== "undefined"
-          ? `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`
-          : undefined;
+        typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : undefined;
       const { error } = await clientRef.current.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) return { success: false, message: failure(error.message).errorMessage ?? error.message };
       return { success: true, message: "Check your email for a password reset link." };

@@ -67,7 +67,9 @@ So that email confirmation and password-reset links redirect correctly:
    - `http://localhost:3000/auth/callback` (local development)
    - `https://<your-production-domain>/auth/callback` (production)
 
-Bespoke's email/password auth flows (`app/(auth)/**`) route through `app/auth/callback/route.ts`, which exchanges the Supabase PKCE code for a session cookie before redirecting into the app.
+Bespoke's email/password auth flows (`app/(auth)/**`) route through `app/auth/callback/route.ts`, which exchanges the Supabase PKCE code (or email `token_hash`) for a session cookie before redirecting into the app. The post-login destination is remembered in a short-lived cookie so the Redirect URL can stay an exact `/auth/callback` match.
+
+**Important:** Open the confirmation email in the **same browser** you used to sign up. PKCE stores a one-time verifier in that browser; opening the link on another device will fail and land on `/login?error=auth_callback_failed`.
 
 ## 6. Run the app
 

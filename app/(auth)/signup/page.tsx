@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
+import { AuthPageFallback } from "@/components/auth/auth-page-fallback";
 import { SignUpForm } from "@/features/auth/sign-up-form";
 
 function sanitizeReturnUrl(value: string | null): string {
@@ -44,7 +45,7 @@ function SignupContent() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<AuthPageFallback />}>
       <SignupContent />
     </Suspense>
   );

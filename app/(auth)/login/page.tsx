@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
+import { AuthPageFallback } from "@/components/auth/auth-page-fallback";
 import { SignInForm } from "@/features/auth/sign-in-form";
 
 function sanitizeReturnUrl(value: string | null): string {
@@ -33,6 +34,7 @@ function LoginContent() {
           className="rounded-sm border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-center text-sm text-destructive"
         >
           That link has expired or already been used. Please sign in again.
+          If you just signed up, open the confirmation email in the same browser you used to create the account.
         </p>
       ) : null}
 
@@ -53,7 +55,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<AuthPageFallback />}>
       <LoginContent />
     </Suspense>
   );
