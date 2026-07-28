@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /designs
+Disallow: /brand-studio
+Disallow: /settings
+Disallow: /api/
+
+Sitemap: https://usebespoke.com/sitemap.xml

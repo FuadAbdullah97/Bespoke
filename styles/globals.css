@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+:root {
+  /* Neutral palette — light mode only */
+  --background: #f8f6f1;
+  --background-secondary: #f0ece4;
+  --surface: #fffdf9;
+  --foreground: #201a17;
+  --foreground-secondary: #655b54;
+  --foreground-muted: #91877e;
+  --border: rgba(57, 45, 37, 0.13);
+
+  /* Semantic surfaces */
+  --card: #fffdf9;
+  --card-foreground: #201a17;
+  --popover: #fffdf9;
+  --popover-foreground: #201a17;
+
+  /* Primary — solid, high-contrast (near black) */
+  --primary: #2a211d;
+  --primary-foreground: #fffdf9;
+  --primary-hover: #44342c;
+  --primary-active: #17110f;
+
+  /* Secondary — neutral outline / muted fill */
+  --secondary: #eee7dc;
+  --secondary-foreground: #2a211d;
+  --secondary-hover: #e4dacb;
+
+  /* Muted — quiet backgrounds and de-emphasized text */
+  --muted: #f0ece4;
+  --muted-foreground: #655b54;
+
+  /* Accent — subtle neutral highlight (menu/hover states, not brand color) */
+  --accent: #e7d9c5;
+  --accent-foreground: #2a211d;
+
+  /* Danger */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #b91c1c;
+
+  /* Success */
+  --success: #3d7a5f;
+  --success-foreground: #ffffff;
+  --success-hover: #15803d;
+
+  /* Form controls */
+  --input: rgba(57, 45, 37, 0.2);
+  --ring: #a56f3d;
+
+  /* Radius system: 8 / 12 / 16 / 20 */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* 8pt spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Motion — 120 / 180 / 250, never exceeding 300ms */
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 250ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Soft elevation — layered, barely-there shadows */
+  --shadow-soft-xs: 0 1px 2px rgba(46, 34, 27, 0.04);
+  --shadow-soft-sm: 0 2px 4px rgba(46, 34, 27, 0.04), 0 6px 16px rgba(46, 34, 27, 0.04);
+  --shadow-soft-md: 0 4px 10px rgba(46, 34, 27, 0.06), 0 14px 30px rgba(46, 34, 27, 0.06);
+  --shadow-soft-lg: 0 8px 20px rgba(46, 34, 27, 0.08), 0 24px 48px rgba(46, 34, 27, 0.08);
+  --shadow-soft-xl: 0 16px 40px rgba(46, 34, 27, 0.1), 0 32px 64px rgba(46, 34, 27, 0.08);
+
+  /* Max content widths */
+  --container-landing: 1280px;
+  --container-app: 1440px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-hover: var(--success-hover);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+
+  --shadow-soft-xs: var(--shadow-soft-xs);
+  --shadow-soft-sm: var(--shadow-soft-sm);
+  --shadow-soft-md: var(--shadow-soft-md);
+  --shadow-soft-lg: var(--shadow-soft-lg);
+  --shadow-soft-xl: var(--shadow-soft-xl);
+
+  --animate-accordion-down: accordion-down var(--duration-normal) var(--ease-standard) forwards;
+  --animate-accordion-up: accordion-up var(--duration-normal) var(--ease-standard) forwards;
+  --animate-fade-in: fade-in var(--duration-normal) var(--ease-standard) forwards;
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease-standard) forwards;
+  --animate-content-show: content-show var(--duration-normal) var(--ease-standard) forwards;
+  --animate-content-hide: content-hide var(--duration-fast) var(--ease-standard) forwards;
+  --animate-dialog-show: dialog-show var(--duration-normal) var(--ease-standard) forwards;
+  --animate-dialog-hide: dialog-hide var(--duration-fast) var(--ease-standard) forwards;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes content-show {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes content-hide {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes dialog-show {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes dialog-hide {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+  }
+}
+
+@utility container-landing {
+  width: 100%;
+  max-width: var(--container-landing);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+@utility container-app {
+  width: 100%;
+  max-width: var(--container-app);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Focus visibility — a single, calm, accessible focus treatment used everywhere */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced motion — respect user preference across the entire application */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
